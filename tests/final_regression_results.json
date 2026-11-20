@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "dark home cards",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "light image and cards",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "light -> 4 engines -> home",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Particle Paint at full capacity",
+      "status": "PASS",
+      "detail": "particles near pointer 0 -> 18"
+    },
+    {
+      "name": "Particle multiple emitters & drag",
+      "status": "PASS",
+      "detail": "two live emitters; drag position updates"
+    },
+    {
+      "name": "Algorithm step next/prev pause and execute",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Poster engine still opens",
+      "status": "PASS",
+      "detail": "posters"
+    },
+    {
+      "name": "PNG download",
+      "status": "PASS",
+      "detail": "motion-lab-poster.png"
+    },
+    {
+      "name": "Project save/list/duplicate/load fallback",
+      "status": "PASS",
+      "detail": "save / list / duplicate / load (localStorage fallback in restricted test origin)"
+    },
+    {
+      "name": "No page JavaScript errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "pass": 10,
+  "fail": 0
+}

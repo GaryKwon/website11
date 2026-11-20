@@ -1,0 +1,30 @@
+PASS Initial dark home & 4 cards 
+PASS Dark preview canvases live 
+PASS White theme & image loaded 
+PASS 4 light cards are interactive 
+PASS White theme control state 
+PASS All 4 white cards open & close real engines ['kinetic', 'particles', 'posters', 'algorithms']
+PASS Kinetic 12 presets 12
+PASS Kinetic text/layers/sliders Layer add/edit/size/delete
+PASS Shared transport play/pause/reset/speed 
+PASS Particle 12 presets 12
+PASS Particle controls/emitter UI Preset, force, palette, quality, emitter UI
+PASS Poster 15 style controls 15 styles, unique hashes 15
+PASS Poster formatting / layer editing / undo custom 800x1200, add/duplicate/undo/redo
+PASS Poster file upload PNG user image to editable layer
+PASS Poster actual PNG/JPG downloads motion-lab-poster.png, motion-lab-poster.jpg
+PASS Editable JSON project export 2565 bytes
+FAIL Local project save and load Saved project not in library
+PASS JSON import Project JSON imported
+PASS Cross-engine graphic transfer Kinetic canvas -> poster image layer
+PASS Algorithm 8 sorts and playback steps 8 sorting modes, step next/previous
+PASS Algorithm compare mode Side-by-side dataset comparison state created
+PASS Algorithm 8 graph modes/editor generation 8 graph modes and random graph
+PASS Algorithm 4 grid pathfinders/maze 4 grid modes and walls generate/clear
+PASS Algorithm 6 data structures insert 6 data structure operations
+PASS Workspace theme toggle and home Workspace theme -> dark gallery
+PASS 390px mobile responsive layout 390
+PASS Browser page errors 
+PASS Browser console errors 
+PASS Failed HTTP asset requests 
+TOTAL 29 PASS 28 FAIL 1

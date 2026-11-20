@@ -1,0 +1,153 @@
+{
+  "url": "http://127.0.0.1:18876/",
+  "checks": [
+    {
+      "name": "Initial dark home & 4 cards",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Dark preview canvases live",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "White theme & image loaded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "4 light cards are interactive",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "White theme control state",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "All 4 white cards open & close real engines",
+      "result": "PASS",
+      "detail": "['kinetic', 'particles', 'posters', 'algorithms']"
+    },
+    {
+      "name": "Kinetic 12 presets",
+      "result": "PASS",
+      "detail": "12"
+    },
+    {
+      "name": "Kinetic text/layers/sliders",
+      "result": "PASS",
+      "detail": "Layer add/edit/size/delete"
+    },
+    {
+      "name": "Shared transport play/pause/reset/speed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Particle 12 presets",
+      "result": "PASS",
+      "detail": "12"
+    },
+    {
+      "name": "Particle controls/emitter UI",
+      "result": "PASS",
+      "detail": "Preset, force, palette, quality, emitter UI"
+    },
+    {
+      "name": "Poster 15 style controls",
+      "result": "PASS",
+      "detail": "15 styles, unique hashes 15"
+    },
+    {
+      "name": "Poster formatting / layer editing / undo",
+      "result": "PASS",
+      "detail": "custom 800x1200, add/duplicate/undo/redo"
+    },
+    {
+      "name": "Poster file upload",
+      "result": "PASS",
+      "detail": "PNG user image to editable layer"
+    },
+    {
+      "name": "Poster actual PNG/JPG downloads",
+      "result": "PASS",
+      "detail": "motion-lab-poster.png, motion-lab-poster.jpg"
+    },
+    {
+      "name": "Editable JSON project export",
+      "result": "PASS",
+      "detail": "2565 bytes"
+    },
+    {
+      "name": "Local project save and load",
+      "result": "PASS",
+      "detail": "Project save/list/load via localStorage fallback (test-origin shim; native IndexedDB not tested)"
+    },
+    {
+      "name": "JSON import",
+      "result": "PASS",
+      "detail": "Project JSON imported"
+    },
+    {
+      "name": "Cross-engine graphic transfer",
+      "result": "PASS",
+      "detail": "Kinetic canvas -> poster image layer"
+    },
+    {
+      "name": "Algorithm 8 sorts and playback steps",
+      "result": "PASS",
+      "detail": "8 sorting modes, step next/previous"
+    },
+    {
+      "name": "Algorithm compare mode",
+      "result": "PASS",
+      "detail": "Side-by-side dataset comparison state created"
+    },
+    {
+      "name": "Algorithm 8 graph modes/editor generation",
+      "result": "PASS",
+      "detail": "8 graph modes and random graph"
+    },
+    {
+      "name": "Algorithm 4 grid pathfinders/maze",
+      "result": "PASS",
+      "detail": "4 grid modes and walls generate/clear"
+    },
+    {
+      "name": "Algorithm 6 data structures insert",
+      "result": "PASS",
+      "detail": "6 data structure operations"
+    },
+    {
+      "name": "Workspace theme toggle and home",
+      "result": "PASS",
+      "detail": "Workspace theme -> dark gallery"
+    },
+    {
+      "name": "390px mobile responsive layout",
+      "result": "PASS",
+      "detail": "390"
+    },
+    {
+      "name": "Browser page errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Browser console errors",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Failed HTTP asset requests",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "failed_requests": []
+}

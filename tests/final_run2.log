@@ -1,0 +1,10 @@
+PASS dark home cards 
+PASS light image and cards 
+PASS light -> 4 engines -> home 
+PASS Particle Paint at full capacity particles near pointer 0 -> 71
+PASS Particle multiple emitters & drag two live emitters; drag position updates
+PASS Algorithm step next/prev pause and execute 
+PASS Poster engine still opens posters
+PASS PNG download motion-lab-poster.png
+PASS No page JavaScript errors 
+TOTAL 9 PASS 9 FAIL 0
