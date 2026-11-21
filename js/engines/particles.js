@@ -1,9 +1,9 @@
-import {clamp,rand,range,select,controlSection,button,palettes,esc} from '../core/util.js';
+import {canvasFont,clamp,rand,range,select,controlSection,button,palettes,esc} from '../core/util.js';
 export const PARTICLE_PRESETS=['Galaxy','Fireworks','Snowfall','Rainfall','Smoke','Fire','Magnetic Field','Gravitational Orbit','Particle Fountain','Flow Field','Particle Explosion','Cursor Swarm'];
 export const PARTICLE_TOOLS=['Attract','Repel','Vortex','Paint','Erase','Move Emitter'];
 export class ParticleEngine{
  constructor(api){this.api=api;this.state={preset:0,count:1200,rate:100,lifetime:8,speed:1,gravity:.2,drag:.995,wind:0,strength:1,radius:125,size:2,opacity:.88,trail:.18,palette:0,background:'#08090c',quality:'High',tool:'Attract',emitters:[{id:1,x:.5,y:.5,rate:90,spread:1,speed:1}],selectedEmitter:0};this.particles=[];this.pointer={x:-999,y:-999,down:false,moved:false};this.time=0;this.acc=0;this.strokes=[];this.lastStroke=null;this.lastPos=null;this.recentPositions=[];this.spawnAcc=[];this.recycleIndex=0;this.dragEmitter=-1}
- mount(){this.reset();this.api.hint('MOVE YOUR CURSOR TO SHAPE PARTICLE FORCES · CLICK TO PAINT');}
+ mount(){this.reset();this.api.hint('Move the cursor to shape particles. Click to paint.');}
  unmount(){this.dragEmitter=-1;this.pointer.down=false}
  resize(){this.reset()}
  get budget(){return Math.min(this.state.count,{Low:450,Medium:1100,High:2800,Ultra:5500}[this.state.quality]||1200)}
@@ -49,10 +49,10 @@ export class ParticleEngine{
      ctx.strokeStyle=i===s.selectedEmitter?'#f2f2ee':'#ffffff80';ctx.lineWidth=i===s.selectedEmitter?2:1;
      ctx.beginPath();ctx.arc(ex,ey,i===s.selectedEmitter?12:9,0,Math.PI*2);ctx.stroke();
      ctx.beginPath();ctx.moveTo(ex-15,ey);ctx.lineTo(ex+15,ey);ctx.moveTo(ex,ey-15);ctx.lineTo(ex,ey+15);ctx.stroke();
-     ctx.fillStyle='#ffffffbb';ctx.font='10px monospace';ctx.fillText('E'+(i+1),ex+16,ey-8);
+     ctx.fillStyle='#ffffffbb';ctx.font=canvasFont(10);ctx.fillText('E'+(i+1),ex+16,ey-8);
    });
  }
- ctx.fillStyle='#ffffff77';ctx.font='10px monospace';ctx.fillText(`${this.particles.length} ACTIVE / ${PARTICLE_PRESETS[p].toUpperCase()}`,20,h-39)}
+ ctx.fillStyle='#ffffff77';ctx.font=canvasFont(10);ctx.fillText(`${this.particles.length} ACTIVE / ${PARTICLE_PRESETS[p].toUpperCase()}`,20,h-39)}
  pointerDown(x,y){
    this.pointer.x=x;this.pointer.y=y;this.pointer.down=true;
    if(this.state.tool==='Move Emitter'){
@@ -72,7 +72,26 @@ export class ParticleEngine{
    }
  }
  pointerUp(){this.pointer.down=false;if(this.dragEmitter>=0){this.dragEmitter=-1;this.api.requestControls()}}
- controls(){const s=this.state;return controlSection('SIMULATION',select('parPreset','Simulation preset',PARTICLE_PRESETS.map((p,i)=>[String(i),p]),String(s.preset))+select('parQuality','Quality', ['Low','Medium','High','Ultra'],s.quality)+range('parCount','Particle budget',s.count,100,5000,100)+range('parSpeed','Speed',s.speed,.2,3,.1)+range('parSize','Particle size',s.size,.5,5,.1)+range('parOpacity','Opacity',s.opacity,.1,1,.05)+range('parTrail','Trail fade',s.trail,.03,1,.01))+controlSection('INTERACTION',`<div class="chip-list">${PARTICLE_TOOLS.map(t=>`<button data-par-tool="${t}" class="chip ${s.tool===t?'active':''}">${t.toUpperCase()}</button>`).join('')}</div>`+range('parRadius','Brush radius',s.radius,15,300,1,'px')+range('parStrength','Force strength',s.strength,.1,4,.1))+controlSection('FORCES',range('parGravity','Gravity',s.gravity,0,3,.1)+range('parWind','Wind direction',s.wind,-5,5,.1)+range('parDrag','Drag',s.drag,.90,1,.005))+controlSection('EMITTERS',`<div class="button-row">${button('parAdd','+ ADD EMITTER')}${button('parRemove','REMOVE')}</div>`+select('parEmitter','Selected emitter',s.emitters.map((e,i)=>[String(i),'EMITTER '+(i+1)]),String(s.selectedEmitter))+range('parRate','Spawn rate',s.emitters[s.selectedEmitter]?.rate||50,1,300,1)+range('parSpread','Spread',s.emitters[s.selectedEmitter]?.spread||1,.1,4,.1)+range('parEmitterX','Emitter X',(s.emitters[s.selectedEmitter]?.x||.5)*100,0,100,1,'%')+range('parEmitterY','Emitter Y',(s.emitters[s.selectedEmitter]?.y||.7)*100,0,100,1,'%')+`<p class="help-text">For the fountain preset, an emitter determines the source position.</p>`)+controlSection('COLOR & EXPORT',`<div class="chip-list">${palettes.map((p,i)=>`<button class="chip ${s.palette===i?'active':''}" data-par-palette="${i}" aria-label="Palette ${i+1}"><span class="palette-row">${p.map(c=>`<span class="palette-swatch" style="background:${c}"></span>`).join('')}</span></button>`).join('')}</div>`+`<div class="field"><label class="field-label">Background</label><input id="parBg" type="color" value="${s.background}"></div>`+`<div class="button-row">${button('parReset','RESEED PARTICLES')}${button('parRec','RECORD 5s')}${button('parClear','CLEAR PAINT')}</div>`)}
+ controls(){
+  const s=this.state;
+  const simulation=select('parPreset','Preset',PARTICLE_PRESETS.map((p,i)=>[String(i),p]),String(s.preset))
+   +range('parCount','Particle budget',s.count,100,5000,100)+range('parSpeed','Speed',s.speed,.2,3,.1);
+  const interaction=`<div class="chip-list">${PARTICLE_TOOLS.map(t=>`<button type="button" data-par-tool="${t}" aria-pressed="${s.tool===t}" class="chip ${s.tool===t?'active':''}">${t}</button>`).join('')}</div>`
+   +range('parRadius','Brush radius',s.radius,15,300,1,'px')+range('parStrength','Force strength',s.strength,.1,4,.1);
+  const appearance=select('parQuality','Quality',['Low','Medium','High','Ultra'],s.quality)+range('parSize','Particle size',s.size,.5,5,.1)
+   +range('parOpacity','Opacity',s.opacity,.1,1,.05)+range('parTrail','Trail fade',s.trail,.03,1,.01);
+  const forces=range('parGravity','Gravity',s.gravity,0,3,.1)+range('parWind','Wind direction',s.wind,-5,5,.1)+range('parDrag','Drag',s.drag,.90,1,.005);
+  const emitters=`<div class="button-row">${button('parAdd','Add emitter')}${button('parRemove','Remove')}</div>`
+   +select('parEmitter','Selected emitter',s.emitters.map((e,i)=>[String(i),'Emitter '+(i+1)]),String(s.selectedEmitter))
+   +range('parRate','Spawn rate',s.emitters[s.selectedEmitter]?.rate||50,1,300,1)+range('parSpread','Spread',s.emitters[s.selectedEmitter]?.spread||1,.1,4,.1)
+   +range('parEmitterX','Emitter X',(s.emitters[s.selectedEmitter]?.x||.5)*100,0,100,1,'%')+range('parEmitterY','Emitter Y',(s.emitters[s.selectedEmitter]?.y||.7)*100,0,100,1,'%')
+   +`<p class="help-text">Emitters set the source position for the fountain preset.</p>`;
+  const color=`<div class="chip-list">${palettes.map((p,i)=>`<button type="button" class="chip ${s.palette===i?'active':''}" data-par-palette="${i}" aria-pressed="${s.palette===i}" aria-label="Palette ${i+1}"><span class="palette-row">${p.map(c=>`<span class="palette-swatch" style="background:${c}"></span>`).join('')}</span></button>`).join('')}</div>`
+   +`<div class="field"><label class="field-label" for="parBg">Background</label><input id="parBg" type="color" value="${s.background}"></div>`
+   +`<div class="button-row">${button('parReset','Reseed')}${button('parRec','Record 5s')}${button('parClear','Clear paint')}</div>`;
+  return controlSection('Simulation',simulation)+controlSection('Interaction',interaction)+controlSection('Appearance',appearance)
+   +controlSection('Forces',forces)+controlSection('Emitters',emitters)+controlSection('Color & export',color);
+ }
  bind(root){const map={parCount:'count',parSpeed:'speed',parSize:'size',parOpacity:'opacity',parTrail:'trail',parRadius:'radius',parStrength:'strength',parGravity:'gravity',parWind:'wind',parDrag:'drag'};for(let [id,key] of Object.entries(map)){let el=root.querySelector('#'+id);el.oninput=()=>{this.state[key]=+el.value;let label=root.querySelector('#'+id+'Val');if(label)label.textContent=el.value+(el.dataset.suffix||'');if(id==='parCount')this.reset()}}root.querySelector('#parPreset').onchange=e=>{this.state.preset=+e.target.value;this.reset()};root.querySelector('#parQuality').onchange=e=>{this.state.quality=e.target.value;this.reset()};root.querySelectorAll('[data-par-tool]').forEach(el=>el.onclick=()=>{this.state.tool=el.dataset.parTool;this.api.requestControls()});root.querySelectorAll('[data-par-palette]').forEach(el=>el.onclick=()=>{this.state.palette=+el.dataset.parPalette;this.api.requestControls()});root.querySelector('#parBg').oninput=e=>{this.state.background=e.target.value;this.reset()};root.querySelector('#parAdd').onclick=()=>{this.state.emitters.push({id:Date.now(),x:rand(.2,.8),y:.7,rate:90,spread:1,speed:1});this.state.selectedEmitter=this.state.emitters.length-1;this.api.requestControls()};root.querySelector('#parRemove').onclick=()=>{if(this.state.emitters.length>1){this.state.emitters.splice(this.state.selectedEmitter,1);this.state.selectedEmitter=0;this.api.requestControls()}};root.querySelector('#parEmitter').onchange=e=>{this.state.selectedEmitter=+e.target.value;this.api.requestControls()};root.querySelector('#parRate').oninput=e=>{this.state.emitters[this.state.selectedEmitter].rate=+e.target.value};root.querySelector('#parSpread').oninput=e=>{this.state.emitters[this.state.selectedEmitter].spread=+e.target.value};
  for(const [id,key] of [['parEmitterX','x'],['parEmitterY','y']]){
    let input=root.querySelector('#'+id);

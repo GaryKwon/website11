@@ -1,3 +1,9 @@
+export const STUDIO_FONT='D2Coding';
+export const ART_FONTS=[STUDIO_FONT,'Arial','Georgia','Impact','Courier New','Trebuchet MS'];
+export function canvasFont(size,weight=400,family=STUDIO_FONT){
+  const face=ART_FONTS.includes(family)?family:STUDIO_FONT;
+  return `${weight} ${size}px "${face}", monospace`;
+}
 export const $=s=>document.querySelector(s);
 export function uniqueId(){return globalThis.crypto?.randomUUID?.()||'ml-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
 export function clamp(n,a,b){return Math.max(a,Math.min(b,n))}

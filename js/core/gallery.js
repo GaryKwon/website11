@@ -2,21 +2,11 @@
 export class Gallery {
   constructor(app) {
     this.app=app;
-    this.cards=[...document.querySelectorAll('[data-open-engine]')].filter(el=>el.classList.contains('gallery-card')||el.classList.contains('light-engine-card')||el.classList.contains('reference-card'));
+    this.cards=[...document.querySelectorAll('[data-open-engine]')].filter(el=>el.classList.contains('gallery-card'));
     this.previews=[...document.querySelectorAll('canvas[data-preview]')].map(canvas=>({canvas,name:canvas.dataset.preview}));
     this.springs=new Map();
     this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
     this.frameHandle=0;this.lastDraw=0;this.lastSpringTime=0;this.opening=false;this.activePortal=null;this.introPlayed=false;
-    // A small cursor-following specular highlight makes the glass feel physical
-    // without moving the high-fidelity reference image or obscuring its controls.
-    const glass=document.getElementById('referenceStage');
-    glass?.addEventListener('pointermove',e=>{
-      const r=glass.getBoundingClientRect();
-      glass.style.setProperty('--glint-x',((e.clientX-r.left)/r.width*100).toFixed(2)+'%');
-      glass.style.setProperty('--glint-y',((e.clientY-r.top)/r.height*100).toFixed(2)+'%');
-      glass.classList.add('glass-hover');
-    },{passive:true});
-    glass?.addEventListener('pointerleave',()=>glass.classList.remove('glass-hover'));
     // Ambient reactive surfaces: the dark grid follows the pointer, and empty areas
     // emit a restrained ripple on click. These are visual effects, not fake controls.
     const darkShell=document.querySelector('.gallery-dark-shell');
@@ -25,7 +15,7 @@ export class Gallery {
       darkShell.style.setProperty('--gmx',((event.clientX-r.left)/r.width*100).toFixed(2)+'%');
       darkShell.style.setProperty('--gmy',((event.clientY-r.top)/r.height*100).toFixed(2)+'%');
     },{passive:true});
-    [darkShell,glass].forEach(surface=>surface?.addEventListener('pointerdown',event=>{
+    [darkShell].forEach(surface=>surface?.addEventListener('pointerdown',event=>{
       if(event.target.closest('button,a,input,select,textarea,nav,dialog')||this.reduced.matches)return;
       const r=surface.getBoundingClientRect();
       const circle=document.createElement('span');circle.className='gallery-pointer-wave';
@@ -74,109 +64,23 @@ export class Gallery {
       setTimeout(()=>this.goal(state,true),190+index*65);
     }
   }
-  // Animate the same four cards between layouts using a true, damped spring.
-  // Their material faces crossfade from live grayscale Canvas to pearl light assets.
+  // Same four DOM cards in both modes. The theme changes material only,
+  // with a staggered tactile settling transition and no cloned overlays.
   transitionTheme(next){
     const current=document.body.classList.contains('light')?'light':'dark';
-    if(current===next)return;
-    if(!this.visible()||this.reduced.matches){this.app.applyTheme(next);return}
-    // Cancel an in-flight transition without retaining duplicated cards or handlers.
-    this.finishThemeMorph?.();
-    const names=['kinetic','particles','posters','algorithms'];
-    const selected=(name,style)=>this.cards.find(c=>c.dataset.openEngine===name&&(
-      style==='dark'?c.classList.contains('gallery-card'):
-      (window.matchMedia('(max-width:849px)').matches?c.classList.contains('light-engine-card'):c.classList.contains('reference-card'))
-    ));
-    const sources=names.map(n=>selected(n,current));
-    const origins=sources.map(c=>c.getBoundingClientRect());
-    document.body.classList.add('theme-morphing','theme-morph-from-'+current);
+    if(next===current)return;
+    if(this.themeTimer)clearTimeout(this.themeTimer);
+    document.body.classList.remove('theme-color-morph');
     this.app.applyTheme(next);
-    // The target state is already laid out under the currently visible theme curtain.
-    const destinations=names.map(n=>selected(n,next));
-    const goals=destinations.map(c=>c.getBoundingClientRect());
-    if(origins.some(r=>r.width<10)||goals.some(r=>r.width<10)){
-      document.body.classList.remove('theme-morphing','theme-morph-from-'+current);
-      return;
-    }
-    const curtain=document.querySelector(current==='dark'?'.gallery-dark-shell':'.gallery-light-shell');
-    curtain.style.opacity='1';
-    const layer=document.createElement('div');layer.className='theme-morph-layer';layer.setAttribute('aria-hidden','true');
-    const wash=document.createElement('div');wash.className='theme-morph-wash';layer.appendChild(wash);
-    const cloneFace=(source,kind)=>{
-      if(kind==='dark'){
-        const clone=source.cloneNode(true);clone.className='gallery-card morph-card-face-dark';
-        clone.removeAttribute('data-open-engine');clone.removeAttribute('aria-label');
-        clone.style.cssText='';this.copyArtwork(source,clone);return clone;
-      }
-      if(source.classList.contains('reference-card')){
-        const img=document.createElement('img');img.src=source.querySelector('img').getAttribute('src');
-        img.className='morph-card-face-light';img.alt='';return img;
-      }
-      const clone=source.cloneNode(true);clone.className='light-engine-card morph-card-face-light';
-      clone.removeAttribute('data-open-engine');clone.removeAttribute('aria-label');
-      clone.style.cssText='';this.copyArtwork(source,clone);return clone;
-    };
-    const cards=names.map((name,i)=>{
-      const source=origins[i],target=goals[i];
-      const el=document.createElement('div');el.className='theme-morph-card';
-      el.style.cssText=`left:${source.left}px;top:${source.top}px;width:${source.width}px;height:${source.height}px;border-radius:${current==='light'?Math.min(24,source.height*.09):0}px;`;
-      const dark=cloneFace(selected(name,'dark'),'dark');
-      const light=cloneFace(selected(name,'light'),'light');
-      el.append(dark,light);layer.appendChild(el);
-      return {el,dark,light,
-        x:source.left,y:source.top,w:source.width,h:source.height,
-        vx:0,vy:0,vw:0,vh:0,target,delay:i*48};
-    });
-    document.body.appendChild(layer);
-    this.themeMorph={layer,curtain,from:current,cards,raf:0};
-    const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
-    const startedAt=performance.now();let then=startedAt,elapsed=0;
-    const tick=(now)=>{
-      if(this.themeMorph?.layer!==layer)return;
-      const dt=Math.min(.028,Math.max(.001,(now-then)/1000));then=now;elapsed=now-startedAt;
-      // The old scene dissolves as the new one appears behind traveling cards.
-      const scene=smooth((elapsed-100)/810);
-      curtain.style.opacity=String(1-scene);
-      wash.style.opacity=String(Math.sin(scene*Math.PI)*.36);
-      let settled=true;
-      cards.forEach((c,i)=>{
-        const t=Math.max(0,elapsed-c.delay);
-        if(t<=0){settled=false;return}
-        // Semi-implicit damped spring: elastic but controlled without a fixed-frame assumption.
-        const step=(v,vel,goal)=>{
-          const a=((goal-v)*60-13.3*vel)/.9;
-          const nextV=vel+a*dt;
-          return [v+nextV*dt,nextV];
-        };
-        [c.x,c.vx]=step(c.x,c.vx,c.target.left);
-        [c.y,c.vy]=step(c.y,c.vy,c.target.top);
-        [c.w,c.vw]=step(c.w,c.vw,c.target.width);
-        [c.h,c.vh]=step(c.h,c.vh,c.target.height);
-        c.el.style.left=c.x.toFixed(2)+'px';c.el.style.top=c.y.toFixed(2)+'px';
-        c.el.style.width=c.w.toFixed(2)+'px';c.el.style.height=c.h.toFixed(2)+'px';
-        const progress=smooth((t-200)/610);
-        const pearl=next==='light'?progress:1-progress;
-        c.light.style.opacity=String(pearl);c.dark.style.opacity=String(1-pearl);
-        c.el.style.borderRadius=(pearl*24).toFixed(2)+'px';
-        if(Math.abs(c.x-c.target.left)>1.2||Math.abs(c.y-c.target.top)>1.2||
-          Math.abs(c.w-c.target.width)>1.2||Math.abs(c.h-c.target.height)>1.2)settled=false;
-      });
-      if((elapsed<1150||!settled)&&elapsed<1850){
-        this.themeMorph.raf=requestAnimationFrame(tick);
-      }else{
-        this.finishThemeMorph();
-      }
-    };
-    this.themeMorph.raf=requestAnimationFrame(tick);
+    if(!this.visible()||this.reduced.matches)return;
+    void document.body.offsetWidth;
+    document.body.classList.add('theme-color-morph');
+    this.themeTimer=setTimeout(()=>{document.body.classList.remove('theme-color-morph');this.themeTimer=0},900);
   }
   finishThemeMorph(){
-    const morph=this.themeMorph;
-    if(!morph)return;
-    cancelAnimationFrame(morph.raf);
-    morph.layer.remove();
-    morph.curtain.style.opacity='';
-    document.body.classList.remove('theme-morphing','theme-morph-from-dark','theme-morph-from-light');
-    this.themeMorph=null;
+    if(this.themeTimer)clearTimeout(this.themeTimer);
+    this.themeTimer=0;
+    document.body.classList.remove('theme-color-morph');
   }
   goal(s,isDark){s.goalY=s.press?(isDark?-1:-2):s.hover?(isDark?-9:-6):s.active?(isDark?-4:-2):0;s.goalS=s.press?.984:s.hover?(isDark?1.025:1.02):s.active?(isDark?1.012:1.01):1}
   visible(){return document.body.classList.contains('home-active')}

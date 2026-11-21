@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#0b0b0c" />
   <meta name="description" content="Four interactive creative engines: kinetic typography, particles, poster generation and algorithm visualization." />
   <title>MOTION LAB — Creative Engines</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" type="image/webp" href="./assets/dark/kinetic-black.webp" />
+  <link rel="stylesheet" href="./styles.css?v=1.10" />
+  <link rel="stylesheet" href="./workspace.css?v=1.10" />
 </head>
 <body class="home-active">
 
@@ -27,151 +29,106 @@
         <div class="gallery-cards" id="galleryCards">
           <button class="gallery-card" data-open-engine="kinetic" aria-label="Open Kinetic Type">
             <span class="card-top"><span class="card-index">01</span><span class="card-top-arrow">↗</span></span>
-            <span class="card-art"><canvas data-preview="kinetic" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/kinetic-black.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
+            <span class="card-art"><canvas data-preview="kinetic" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/kinetic-black.webp" alt="" loading="eager" decoding="async" /><img class="pearl-material-icon" src="./assets/pearl/kinetic-pearl.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
             <span class="card-content"><span class="card-title">Kinetic Type</span><span class="card-caption">Typography in motion.<br>Every letter alive.</span><span class="card-action">OPEN WORKSPACE <span>↗</span></span></span>
           </button>
           <button class="gallery-card" data-open-engine="particles" aria-label="Open Particle World">
             <span class="card-top"><span class="card-index">02</span><span class="card-top-arrow">↗</span></span>
-            <span class="card-art"><canvas data-preview="particles" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/particles-black.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
+            <span class="card-art"><canvas data-preview="particles" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/particles-black.webp" alt="" loading="eager" decoding="async" /><img class="pearl-material-icon" src="./assets/pearl/particles-pearl.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
             <span class="card-content"><span class="card-title">Particle World</span><span class="card-caption">Forces, fields and<br>beautiful chaos.</span><span class="card-action">OPEN WORKSPACE <span>↗</span></span></span>
           </button>
           <button class="gallery-card" data-open-engine="posters" aria-label="Open Poster Machine">
             <span class="card-top"><span class="card-index">03</span><span class="card-top-arrow">↗</span></span>
-            <span class="card-art"><canvas data-preview="posters" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/posters-black.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
+            <span class="card-art"><canvas data-preview="posters" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/posters-black.webp" alt="" loading="eager" decoding="async" /><img class="pearl-material-icon" src="./assets/pearl/posters-pearl.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
             <span class="card-content"><span class="card-title">Poster Machine</span><span class="card-caption">Generative visual systems.<br>Make something new.</span><span class="card-action">OPEN WORKSPACE <span>↗</span></span></span>
           </button>
           <button class="gallery-card" data-open-engine="algorithms" aria-label="Open Algorithm Arena">
             <span class="card-top"><span class="card-index">04</span><span class="card-top-arrow">↗</span></span>
-            <span class="card-art"><canvas data-preview="algorithms" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/algorithms-black.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
+            <span class="card-art"><canvas data-preview="algorithms" aria-hidden="true"></canvas><span class="dark-material-float" aria-hidden="true"><img class="dark-material-icon" src="./assets/dark/algorithms-black.webp" alt="" loading="eager" decoding="async" /><img class="pearl-material-icon" src="./assets/pearl/algorithms-pearl.webp" alt="" loading="eager" decoding="async" /></span><span class="card-visual-shimmer" aria-hidden="true"></span></span>
             <span class="card-content"><span class="card-title">Algorithm Arena</span><span class="card-caption">See the logic.<br>Explore the invisible.</span><span class="card-action">OPEN WORKSPACE <span>↗</span></span></span>
           </button>
         </div>
-        <div class="gallery-bottom"><span>FOUR SPACES. ONE LAB.</span><span>CLICK A CARD TO EXPLORE <span class="gallery-bottom-arrow">↗</span></span></div>
       </div>
-      <footer class="gallery-footer"><span>MOTION LAB © 2026</span><span>EXPERIMENT / CREATE / EXPORT</span><span>MADE FOR THE CURIOUS</span></footer>
     </div>
 
-    <div class="gallery-light-shell">
-
-      <!-- Pixel-faithful desktop composition. The photograph is the visual layer;
-           all actionable areas are genuine HTML controls positioned above it. -->
-      <div class="reference-stage" id="referenceStage" aria-label="Motion Lab light theme landing page">
-        <img class="reference-hero-art" src="./assets/reference/motion-lab-material-scene.png" alt="A brushed-metal train interior with glossy panoramic windows, snowy mountains, and a sunny green meadow" />
-        <div class="reference-clean-navigation" aria-hidden="true"></div>
-        <div class="reference-lower-surface" aria-hidden="true"></div>
-        <button type="button" class="reference-brand-hotspot" id="referenceBrand" aria-label="Motion Lab — show creative tools"></button>
-        <div class="reference-email-box">
-          <label for="referenceEmail" class="visually-hidden">Email for waitlist preview</label>
-          <input id="referenceEmail" type="email" autocomplete="email" aria-describedby="referenceEmailHelp" placeholder=" " />
-          <button id="referenceJoin" aria-label="Join Waitlist (demo)"></button>
-          <div class="reference-email-help visually-hidden" id="referenceEmailHelp">Email registration is a local preview; no live mailing list is connected.</div>
-        </div>
-        <div class="reference-cards" id="referenceTools" aria-label="Choose a workspace">
-          <span class="reference-card-erase" style="--cx:78;--cw:314" aria-hidden="true"></span>
-          <span class="reference-card-erase" style="--cx:412;--cw:308" aria-hidden="true"></span>
-          <span class="reference-card-erase" style="--cx:738;--cw:306" aria-hidden="true"></span>
-          <span class="reference-card-erase" style="--cx:1063;--cw:308" aria-hidden="true"></span>
-          <button class="reference-card" style="--cx:78;--cw:314" data-open-engine="kinetic" aria-label="Open Kinetic Type"><img src="./assets/reference/card-kinetic.webp" alt="" /><span class="visually-hidden">Kinetic Type</span></button>
-          <button class="reference-card" style="--cx:412;--cw:308" data-open-engine="particles" aria-label="Open Particle World"><img src="./assets/reference/card-particles.webp" alt="" /><span class="visually-hidden">Particle World</span></button>
-          <button class="reference-card" style="--cx:738;--cw:306" data-open-engine="posters" aria-label="Open Poster Machine"><img src="./assets/reference/card-posters.webp" alt="" /><span class="visually-hidden">Poster Machine</span></button>
-          <button class="reference-card" style="--cx:1063;--cw:308" data-open-engine="algorithms" aria-label="Open Algorithm Arena"><img src="./assets/reference/card-algorithms.webp" alt="" /><span class="visually-hidden">Algorithm Arena</span></button>
-        </div>
-      </div>
-      <div class="legacy-light-home">
-      <div class="light-home-skyglow" aria-hidden="true"></div>
-      <header class="light-landing-header">
-        <button type="button" class="light-brand" id="lightBrand" aria-label="Show creative tools"><span class="light-brand-cloud"></span><span>Motion Lab</span></button>
-      </header>
-
-      <div class="light-window-stage">
-        <div class="light-seat left" aria-hidden="true"></div>
-        <div class="light-seat right" aria-hidden="true"></div>
-        <div class="window-side-panel left" aria-hidden="true"><div class="window-side-view"></div></div>
-        <div class="window-main-shell">
-          <div class="window-rim">
-            <div class="window-glass">
-              <div class="window-scene" aria-hidden="true">
-                <div class="scene-cloud cloud-a"></div>
-                <div class="scene-cloud cloud-b"></div>
-                <div class="scene-cloud cloud-c"></div>
-                <div class="scene-mountains"></div>
-                <div class="scene-tree-line"></div>
-                <div class="scene-meadow"></div>
-              </div>
-
-              <div class="window-copy">
-                <div class="window-copy-badge">4 tools · all local · no signup</div>
-                <h1>Create in a Constantly<br/>Curious World</h1>
-                <p>Jump between kinetic typography, live particles, poster generation, and algorithm visuals in one polished creative workspace.</p>
-                <div class="window-signup" role="group" aria-label="Quick action">
-                  <input type="email" aria-label="Email" placeholder="Enter your email" />
-                  <button id="lightJoinBtn">Join Waitlist</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="window-side-panel right" aria-hidden="true"><div class="window-side-view"></div></div>
-      </div>
-
-      <div class="light-workspace-rack" id="lightTools">
-        <button class="light-engine-card is-active" data-open-engine="kinetic" aria-label="Open Kinetic Type">
-          <span class="light-engine-number">01</span>
-          <span class="light-engine-thumb"><canvas data-preview="kinetic" aria-hidden="true"></canvas></span>
-          <span class="light-engine-text"><strong>Kinetic Type</strong><small>Typography in motion</small></span>
-          <span class="light-engine-arrow">↗</span>
-        </button>
-        <button class="light-engine-card" data-open-engine="particles" aria-label="Open Particle World">
-          <span class="light-engine-number">02</span>
-          <span class="light-engine-thumb"><canvas data-preview="particles" aria-hidden="true"></canvas></span>
-          <span class="light-engine-text"><strong>Particle World</strong><small>Fields, forces, and flow</small></span>
-          <span class="light-engine-arrow">↗</span>
-        </button>
-        <button class="light-engine-card" data-open-engine="posters" aria-label="Open Poster Machine">
-          <span class="light-engine-number">03</span>
-          <span class="light-engine-thumb"><canvas data-preview="posters" aria-hidden="true"></canvas></span>
-          <span class="light-engine-text"><strong>Poster Machine</strong><small>Generative print systems</small></span>
-          <span class="light-engine-arrow">↗</span>
-        </button>
-        <button class="light-engine-card" data-open-engine="algorithms" aria-label="Open Algorithm Arena">
-          <span class="light-engine-number">04</span>
-          <span class="light-engine-thumb"><canvas data-preview="algorithms" aria-hidden="true"></canvas></span>
-          <span class="light-engine-text"><strong>Algorithm Arena</strong><small>Watch logic come alive</small></span>
-          <span class="light-engine-arrow">↗</span>
-        </button>
-      </div>
-      </div> <!-- /legacy-light-home -->
-    </div>
   </section>
 
   <div id="cardPortal" class="card-portal-layer" aria-hidden="true"></div>
   <div id="app" class="app">
-    <aside class="sidebar">
-      <div class="brand"><span class="brand-mark">✳</span><span>MOTION<span class="brand-light">LAB</span></span></div>
-      <div class="side-overline">WORKSPACES <span>01—04</span></div>
-      <nav id="nav" class="nav" aria-label="Workspaces">
-        <button data-engine="kinetic" class="nav-item selected"><span class="nav-num">01</span><span class="nav-label">Kinetic Type</span><span class="nav-arrow">↗</span></button>
-        <button data-engine="particles" class="nav-item"><span class="nav-num">02</span><span class="nav-label">Particle World</span><span class="nav-arrow">↗</span></button>
-        <button data-engine="posters" class="nav-item"><span class="nav-num">03</span><span class="nav-label">Poster Machine</span><span class="nav-arrow">↗</span></button>
-        <button data-engine="algorithms" class="nav-item"><span class="nav-num">04</span><span class="nav-label">Algorithm Arena</span><span class="nav-arrow">↗</span></button>
-      </nav>
-      <div class="side-overline side-projects">WORKSPACE TOOLS</div>
-      <div class="side-actions">
-        <button id="saveBtn" class="side-action"><span>▣</span> Save project <small>⌘ S</small></button>
-        <button id="libraryBtn" class="side-action"><span>▤</span> Project library</button>
-        <button id="importBtn" class="side-action"><span>↥</span> Import project</button>
-        <input type="file" id="importFile" accept="application/json,.json" hidden />
+    <main class="main" aria-label="Creative workspace">
+      <header class="topbar">
+        <button id="homeBtn" class="workspace-brand" aria-label="Back to all workspaces" title="All workspaces"><span class="brand-mark" aria-hidden="true">✳</span> MOTION LAB</button>
+        <div class="workspace-switch">
+          <label class="sr-only" for="engineSelect">Workspace</label>
+          <select id="engineSelect">
+            <option value="kinetic">Kinetic Type</option>
+            <option value="particles">Particle World</option>
+            <option value="posters">Poster Machine</option>
+            <option value="algorithms">Algorithm Arena</option>
+          </select>
+        </div>
+        <div class="top-actions">
+          <button id="inspectorToggle" class="top-button ghost" aria-controls="inspector" aria-expanded="false">Settings</button>
+          <button id="libraryBtn" class="top-button ghost">Projects</button>
+          <button id="saveBtn" class="top-button ghost" title="Save project (Ctrl / Cmd + S)">Save</button>
+          <button id="exportBtn" class="top-button accent"><span class="export-label">Export PNG</span><span class="export-label-mobile">Export</span></button>
+          <details id="moreMenu" class="workspace-menu">
+            <summary aria-label="More workspace actions">More</summary>
+            <div class="workspace-menu-content">
+              <button id="importBtn">Import project</button>
+              <button id="exportProjectBtn">Download project JSON</button>
+              <button id="themeBtn">Switch to white mode</button>
+              <button id="fullscreenBtn">Fullscreen canvas</button>
+            </div>
+          </details>
+        </div>
+      </header>
+      <input type="file" id="importFile" accept="application/json,.json" hidden />
+      <div class="content">
+        <section class="work-area" aria-labelledby="workspaceTitle">
+          <div class="workspace-info"><div><h1 id="workspaceTitle">Kinetic Type</h1><p class="workspaceDesc" id="workspaceDesc">Type something. Break the rules of gravity.</p></div></div>
+          <div id="workspace" class="workspace">
+            <canvas id="mainCanvas" aria-label="Interactive creative canvas"></canvas>
+            <div class="canvas-hud top-left" id="canvasLabel">CANVAS / 01</div>
+            <div class="canvas-hud top-right" id="canvasMetrics"></div>
+            <div class="canvas-hud bottom-left" id="canvasHint">Drag letters to interact.</div>
+            <div id="overlay" class="engine-overlay"></div>
+          </div>
+          <div class="transport">
+            <div class="transport-left">
+              <button id="restartBtn" class="transport-btn" title="Reset (R)">Reset</button>
+              <button id="playBtn" class="play-btn" title="Play / pause (Space)" aria-pressed="true">Pause</button>
+              <span id="playbackLabel">Running</span>
+            </div>
+            <div class="transport-right">
+              <div class="speed-control"><label class="speed-label" for="speedInput">Speed</label><input id="speedInput" class="speed-slider" aria-label="Playback speed" type="range" min="0.2" max="3" value="1" step="0.1"><span id="speedValue" class="speed-value">1.0×</span></div>
+              <button id="sendToPoster" class="action-button send-to-poster">Use in poster</button>
+            </div>
+          </div>
+          <div id="belowCanvas" class="below-canvas"></div>
+        </section>
+        <aside id="inspector" class="inspector" aria-label="Workspace settings">
+          <div class="inspector-header"><h2 class="inspector-heading">Settings</h2><button id="inspectorClose" class="inspector-close" aria-label="Back to canvas">Canvas</button></div>
+          <div id="inspectorControls" class="inspector-scroll"></div>
+        </aside>
       </div>
-      <div class="side-bottom"><div class="side-signal"><span class="signal-dot"></span> ALL SYSTEMS LOCAL</div><div>BUILT TO EXPERIMENT<br/>NO ACCOUNTS. NO CLOUD.</div><button id="themeBtn" class="theme-toggle">◐ <span>Switch to white mode</span></button></div>
-    </aside>
-    <main class="main">
-      <header class="topbar"><button id="homeBtn" class="home-return" aria-label="Back to all workspaces" title="All workspaces"><span class="home-return-glyph">↙</span><span>ALL WORKSPACES</span></button><div class="breadcrumb">MOTION LAB <span>/</span> <strong id="pageTitle">KINETIC TYPE</strong></div><div class="top-actions"><button type="button" id="saveStatus" class="save-status" title="Open your saved projects">LOCAL SESSION</button><button id="fullscreenBtn" class="icon-btn" aria-label="Toggle canvas fullscreen" title="Toggle fullscreen">⛶</button><button id="exportProjectBtn" class="top-button ghost">EXPORT JSON</button><button id="exportBtn" class="top-button accent">EXPORT PNG <span>↗</span></button></div></header>
-      <div class="content"><section class="work-area"><div class="workspace-info"><div><div class="eyebrow" id="workspaceEyebrow">ENGINE 01 / TYPOGRAPHY</div><h1 id="workspaceTitle">Make letters move.</h1><div class="workspaceDesc" id="workspaceDesc">Type something. Break the rules of gravity.</div></div><div class="workspace-meta"><div class="meta-value" id="workspaceMeta">LIVE CANVAS</div><div class="meta-caption">INTERACTIVE WORKSPACE</div></div></div><div id="workspace" class="workspace"><canvas id="mainCanvas" aria-label="Interactive creative workspace"></canvas><div class="canvas-hud top-left" id="canvasLabel">CANVAS / 01</div><div class="canvas-hud top-right" id="canvasMetrics">1920 × 1080</div><div class="canvas-hud bottom-left" id="canvasHint">DRAG TO INTERACT · ADJUST SETTINGS ON THE RIGHT</div><div id="overlay" class="engine-overlay"></div></div><div class="transport"><div class="transport-left"><button id="restartBtn" class="transport-btn" title="Restart">↺</button><button id="playBtn" class="play-btn" title="Play/Pause">Ⅱ</button><span id="playbackLabel">RUNNING</span><div class="transport-separator"></div><span class="transport-tag" id="transportTag">SIMULATION</span></div><div class="transport-right"><label class="speed-label" for="speedInput">SPEED</label><input id="speedInput" class="speed-slider" type="range" min="0.2" max="3" value="1" step="0.1"><span id="speedValue" class="speed-value">1.0×</span><button id="sendToPoster" class="action-button send-to-poster" title="Transfer current canvas to the poster editor">TO POSTER ↗</button><button id="snapshotBtn" class="transport-btn" title="Download current canvas">⌗</button></div></div><div id="belowCanvas" class="below-canvas"></div></section><aside class="inspector"><div class="inspector-header"><div class="eyebrow">PROPERTIES</div><div class="inspector-heading">CONTROL PANEL <span>⚙</span></div></div><div id="inspectorControls" class="inspector-scroll"></div><div class="inspector-footer"><div class="fps-row"><span class="signal-dot"></span><span>ENGINE ACTIVE</span><span id="fpsCounter">— FPS</span></div><div class="inspector-note">Everything runs locally in your browser.</div></div></aside></div>
     </main>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="referenceInfo" class="reference-info-dialog" aria-labelledby="referenceInfoTitle"><div class="reference-info-top"><span>✳ MOTION LAB</span><button id="referenceInfoClose" aria-label="Close information">×</button></div><h2 id="referenceInfoTitle"></h2><p id="referenceInfoText"></p><button class="reference-info-close" onclick="document.getElementById('referenceInfo').close()">CLOSE</button></dialog>
-  <dialog id="libraryDialog" class="dialog"><div class="dialog-head"><h2>PROJECT LIBRARY</h2><button class="close-dialog" aria-label="Close dialog">×</button></div><div id="libraryList"></div><div class="dialog-foot"><button id="closeLibrary" class="button-secondary">CLOSE</button></div></dialog>
-  <script src="./js/app.bundle.js"></script>
+  <dialog id="libraryDialog" class="dialog" aria-labelledby="libraryTitle"><div class="dialog-head"><h2 id="libraryTitle">Projects</h2><button class="close-dialog" aria-label="Close dialog">×</button></div><div id="libraryList"></div><div class="dialog-foot"><button id="closeLibrary" class="button-secondary">Close</button></div></dialog>
+  <dialog id="nameDialog" class="dialog" aria-labelledby="nameDialogTitle">
+    <form method="dialog">
+      <div class="dialog-head"><h2 id="nameDialogTitle">Save project</h2></div>
+      <div class="field"><label class="field-label" for="projectName">Project name</label><input id="projectName" required maxlength="100" autocomplete="off"></div>
+      <div class="dialog-foot"><button class="button-secondary" value="cancel" formnovalidate>Cancel</button><button class="action-button active" value="save">Save</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog" class="dialog" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <div class="dialog-head"><h2 id="confirmTitle">Delete project?</h2></div><p id="confirmMessage"></p>
+      <div class="dialog-foot"><button class="button-secondary" value="cancel">Cancel</button><button class="action-button active" value="delete">Delete</button></div>
+    </form>
+  </dialog>
+  <script src="./js/app.bundle.js?v=1.10"></script>
 </body>
 </html>
